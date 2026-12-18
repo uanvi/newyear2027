@@ -1,0 +1,27 @@
+#play{touch-action:none;cursor:pointer}
+#play.dragging{cursor:grabbing}
+#sound,#edit{z-index:2;width:44px;height:44px;display:grid;place-items:center;position:absolute;right:1.8%;border-radius:60%;background:#ffeaccaa}
+#edit{top:calc(max(1%,env(safe-area-inset-top)) + 45px)}
+#edit:hover,#sound:hover{color:#bd3017;background:#ffeacc}
+#edit svg,#sound svg{width:23px;height:23px}
+#dock{position:absolute;bottom:0;left:0;right:0;height:7.3%;display:flex;justify-content:space-evenly;align-items:center;min-height:34px;padding:0 3%}
+#dock button,#dock #again{position:static;transform:none;min-height:34px;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 6px;font:700 clamp(14px,1.95vh,18px) 'Trebuchet MS',sans-serif;white-space:nowrap}
+#dock svg,#dock #again svg{width:22px;height:22px;margin:0;color:#bc2b17}
+#dock[hidden],#edit[hidden],#sound[hidden],[hidden]{display:none!important}
+dialog{font:16px 'Trebuchet MS',sans-serif;width:min(94vw,410px);max-height:91dvh;overflow:auto;color:#211b17;border:0;padding:26px 22px 22px;background-color:#ffeacc;background-image:var(--texture);box-shadow:0 11px 44px #1b100e59;border-radius:8px}
+dialog::backdrop{background:#190d09aa}
+dialog h1{font-size:1.58rem;margin:0 0 18px}
+#close{position:absolute;right:9px;top:13px;width:42px;height:42px;font-size:29px}
+dialog label{font-weight:bold;display:block;margin-top:12px}
+input{padding:11px;border:1.5px solid #4538288f;font:inherit;width:100%;background:#fff6e9;border-radius:5px;color:inherit;box-sizing:border-box;margin-top:5px}
+dialog .action{width:100%;border-radius:5px;padding:13px 4px;margin-top:12px;font-size:16px;color:#fff7e5;background:#211b17}
+dialog .primary{background:#b72512}
+#download,#copy{border:2px solid #211b17;color:#211b17;background:transparent}
+#copy{border:none;padding:7px 0;text-decoration:underline;text-underline-offset:4px}
+#shareNote,#status{font-size:14px;line-height:1.36;margin:11px 0 0}
+#status{font-weight:bold;color:#921d11}
+@media(max-aspect-ratio:9/16){main{height:min(194vw,100dvh);align-self:start}
+ body{background-size:76.8vw 83.8vw}
+ @supports (height:100dvh){main{height:min(195vw,100dvh)}}#dock{height:7.5%;bottom:min(0px,calc((195vw - 100dvh)*.21))}}
+@media(max-height:540px){#edit,#sound{width:30px;height:30px}#edit{top:36px}#edit svg,#sound svg{width:17px;height:17px}#dock button,#dock #again{padding:0;font-size:13px;min-height:20px}#dock{min-height:22px}#dock button svg,#dock #again svg{display:none}}
+@media(max-height:390px){#dock #again{font-size:12px}#dock #newcard{display:none}}

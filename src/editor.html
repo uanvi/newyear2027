@@ -1,0 +1,22 @@
+<button id="edit" title="Підписати листівку" aria-label="Підписати листівку"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4 15 11-11q2-2 4 0l1 1q2 2 0 4L9 20l-6 1ZM14 6l5 5M4 15l5 5"/></svg></button>
+<nav id="dock" hidden aria-label="Дії з листівкою">
+<button id="again"><svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><ellipse cx="4" cy="11" rx="3" ry="4" transform="rotate(-27 4 11)"/><ellipse cx="10" cy="5" rx="3" ry="4"/><ellipse cx="18" cy="5" rx="3" ry="4"/><ellipse cx="24" cy="11" rx="3" ry="4"/><path d="M5 19Q14 2 23 19C28 31 16 24 14 25Q1 29 5 19"/></svg>Ще раз</button>
+<button id="newcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="2" y="5" width="20" height="15" rx="2"/><path d="M2 6 12 14 22 6"/></svg>Своя листівка</button>
+</nav>
+<span id="hint" role="status" aria-live="polite"></span>
+</main>
+<dialog id="panel" aria-labelledby="title">
+<form id="settings">
+<button id="close" type="button" title="Закрити" aria-label="Закрити">×</button>
+<h1 id="title">Своя листівка</h1>
+<label for="who">Кому</label><input id="who" placeholder="Олено" autocomplete="off" maxlength="25" dir="auto">
+<label for="from">Підпис</label><input id="from" placeholder="З любов’ю, Андрій" autocomplete="off" maxlength="42" dir="auto">
+<button class="action primary" type="submit">Переглянути привітання</button>
+<button class="action" type="button" id="download">Зберегти листівку HTML</button>
+<button class="action" type="button" id="copy">Скопіювати посилання</button>
+<input id="url" aria-label="Посилання на листівку" readonly hidden>
+<div id="status" role="status"></div>
+<p id="shareNote">HTML можна надіслати як файл і відкрити в браузері без інтернету. Персональним посиланням можна поділитися в месенджері. Ім’я та підпис є частиною адреси.</p>
+</form>
+</dialog>
+<noscript>Для анімації потрібен JavaScript.</noscript>
