@@ -15,3 +15,11 @@ node build.mjs
 ```
 
 GitHub Pages публікує кореневу папку гілки `main`.
+
+## Фото на пам’ять
+
+[Новорічна фотобудка з козами](https://uanvi.github.io/newyearmurr/me/)
+
+Файли фотобудки розміщені у `me/src/`. Після змін запустіть `node me/build.mjs` з кореня репозиторію. Готовий файл `me/index.html` працює автономно.
+
+[Відео](me/media/Foto-ME.mp4) · [П’ять знімків](me/media/Photos)

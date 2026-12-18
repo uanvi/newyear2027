@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#211d27">
+<title>Фото на пам’ять • З першого «МЕ»</title>
+<meta name="description" content="Новорічна фотобудка для двох. Дочекайтеся спалаху, заберіть знімок і спробуйте ще раз.">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--dark:#211d27;--white:#fff6db;--red:#c62233;--gold:#ffc25b}
+body{margin:0;background:#211d27;color:var(--white);height:100vh;height:100dvh;font:600 16px system-ui,sans-serif;display:grid;place-items:center;overscroll-behavior:none}
+main{width:min(100vw,56.24vh);width:min(100vw,56.24dvh);aspect-ratio:1000/1778;position:relative;isolation:isolate;container-type:inline-size;box-shadow:0 0 60px #10091266}
+#stage{width:100%;height:100%;display:block;position:absolute;inset:0;cursor:pointer;touch-action:none}
+[hidden]{display:none!important}
+button{background:none;font:inherit;border:0;padding:0;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+nav{display:grid;grid-template-columns:1fr 1.3fr 1fr;position:absolute;inset:81.8% 2% 0;align-items:center}
+nav button{display:flex;flex-direction:column;align-items:center;gap:2cqw;justify-content:center;min-height:12cqw;font-size:clamp(14px,3.95cqw,22px);font-weight:670;letter-spacing:-.025em;white-space:nowrap}
+nav button svg{width:7.2cqw;height:7.2cqw;color:var(--gold)}
+button svg{stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;display:block}
+#snap{gap:1.1cqw}
+#snap i{display:grid;place-items:center;background:#dd2934;color:var(--white);width:17.4cqw;height:17.4cqw;border:.85cqw solid var(--white);box-shadow:inset 0 1.1cqw #fa5850,inset 0 -1cqw #981728,0 .4cqw .6cqw #0008;outline:.38cqw solid #ffbb68;outline-offset:.6cqw;border-radius:50%;transition:transform .13s}
+#snap svg{width:9cqw;height:9cqw;color:var(--white)}
+#snap span{margin-top:.65cqw}
+#snap:active i{transform:scale(.92)}
+#mute{position:absolute;right:2%;top:1.5%;border-radius:50%;width:max(40px,12cqw);height:max(40px,12cqw);display:grid;place-items:center}
+#mute svg{width:6cqw;height:6cqw}
+#mute{background:#991a26;box-shadow:0 0 0 1px #ffb39154}
+#mute[aria-pressed=true] .off,#mute[aria-pressed=false] .on{display:none}
+#gallery{position:absolute;top:2.1%;left:3.5%;font-size:4.2cqw;letter-spacing:.04em;display:flex;align-items:center;gap:1.1cqw;min-height:9.9cqw}
+#gallery svg{width:5.3cqw}
+#caption{position:absolute;left:-9999px}
+dialog{background:#fff3d6;color:var(--dark);width:min(93vw,414px);max-height:92dvh;border:0;padding:25px 22px 21px;border-radius:18px;box-shadow:0 10px 50px #10081255}
+dialog::backdrop{background:#150912ab}
+dialog h2{margin:0 36px 20px 0;font:800 25px/1.1 system-ui;letter-spacing:-.04em}
+dialog .close{position:absolute;right:8px;top:8px;width:43px;height:43px;font-size:27px}
+input{width:100%;background:#fffdf2;border:1.5px solid #907460;border-radius:8px;padding:11px 12px;font:500 17px system-ui;margin:5px 0 13px;color:inherit}
+dialog label{font-size:15px}
+.action{display:block;font:700 16px system-ui;padding:13px;width:100%;background:#bc1931;border-radius:40px;color:#fff9e9;margin-top:8px;text-align:center;text-decoration:none}
+button.secondary,.secondary{color:var(--dark);background:transparent;border:2px solid #211d27}
+#shots{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+#shots button{transform:rotate(-1deg);border:2px solid #281e2466}
+#shots button:nth-child(even){transform:rotate(1deg)}
+#shots button.chosen{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+#shots img{width:100%;display:block}
+#proof{display:block;margin:0 auto 16px;width:auto;max-width:100%;height:auto;max-height:48dvh;box-shadow:1px 3px 12px #32172330}
+#note{color:#a51b26;line-height:1.4;font-size:15px}
+#note:empty{display:none}
+@media(hover:hover){nav button:hover,#mute:hover,#gallery:hover{color:var(--gold)}#snap:hover i{transform:scale(1.05)}}
+@media(max-aspect-ratio:9/16){main{height:min(188vw,100dvh);aspect-ratio:auto}body{align-items:center}}
+@media(max-height:520px){nav button{font-size:3.9cqw}#mute{height:9cqw;width:9cqw}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main aria-label="Фото на пам’ять. Новорічна фотобудка">
+<canvas id="stage" aria-label="Дві кози в новорічних светрах позують у фотобудці" role="img"></canvas>
+<button id="mute" aria-label="Звук" aria-pressed="true" title="Вимкнути звук"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z" fill="currentColor"/><path class="on" d="M16 8q4 4 0 8M19 5q6 7 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button>
+<button id="gallery" aria-label="Відкрити галерею" hidden><svg viewBox="0 0 24 24"><rect x="7" y="2" width="15" height="18" rx="2"/><path d="M10 15h9M3 6v16h14"/></svg><span id="count"></span></button>
+<nav aria-label="Керування">
+<button id="names"><svg viewBox="0 0 24 24"><path d="m4 15 12-12q2-2 5 1 2 2 0 4L9 20l-6 1ZM15 4l5 5M4 15l5 5"/></svg>Імена</button>
+<button id="snap"><i><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4q1 0 1 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 1-2Z"/><circle cx="12" cy="13" r="4.2"/></svg></i><span>Зробити фото</span></button>
+<button id="history"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4Z"/><path d="M4 15l4-4 4 4 3-3 5 5"/><circle cx="15" cy="8" r="1"/></svg>Галерея</button>
+<button id="save" hidden><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>Зберегти</button>
+</nav>
+<span id="caption" role="status" aria-live="polite"></span>
+</main>
+<dialog id="edit" aria-label="Підпис до фото">
+<form id="editor">
+<button class="close" type="button" aria-label="Закрити">×</button>
+<h2>Хто в кадрі?</h2>
+<label>Перше ім’я<input id="first" placeholder="Іра" maxlength="17" autocomplete="off"></label>
+<label>Друге ім’я<input id="second" placeholder="Оля" maxlength="17" autocomplete="off"></label>
+<button class="action" type="submit">Підписати фото</button>
+<button id="clear" type="button" class="action secondary">Без підпису</button>
+</form>
+</dialog>
+<dialog id="album" aria-label="Ваші знімки">
+<button class="close" aria-label="Закрити">×</button>
+<h2>Ваші знімки</h2>
+<div id="shots"></div>
+<p id="empty">Натисніть на червону кнопку, щоб зробити перший знімок.</p>
+<button class="action" id="another">Зробити фото</button>
+</dialog>
+<dialog id="export" aria-label="Зберегти знімок">
+<button class="close" aria-label="Закрити">×</button>
+<h2>Фото на пам’ять</h2>
+<img id="proof" alt="Ваш святковий знімок">
+<a class="action" id="download" download="ME-2027.png">Завантажити PNG</a>
+<button class="action secondary" id="share" hidden>Поділитися фото</button>
+<div id="note" role="status"></div>
+</dialog>
+<script>
+'use strict';
+/*graphic*/
+const audioData='SOUND_DATA';
+/*app*/
+</script>
+</body>
+</html>
