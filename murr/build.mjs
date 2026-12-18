@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { Script } from 'node:vm'
 
-const site = 'https://uanvi.github.io/newyearmurr/'
+const site = 'https://uanvi.github.io/newyear2027/murr/'
 const title = 'Муркотливого року! • 2.0'
 const read = (file) => readFileSync(new URL(`./src/${file}`, import.meta.url), 'utf8')
 const audio = (file) => readFileSync(new URL(`./src/${file}`, import.meta.url)).toString('base64')
