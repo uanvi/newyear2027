@@ -41,7 +41,10 @@ function drawFrame(){
    origin=now()-time
   }
  }
- if(mode==='playing'&&time>=8.11)finish()
+ if(mode==='playing'&&time>=8.11){
+  finish()
+  recordCardMetric('me_photo')
+ }
  const idle=mode==='idle'
  const artTime=idle?-1:mode==='photo'?Math.min(12,time):time
  let displayed=artTime

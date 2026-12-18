@@ -6,6 +6,7 @@ const read = file => readFileSync(source(file), 'utf8').replaceAll('\r\n', '\n')
 
 const html = read('booth.html')
   .replace('/*graphic*/', () => read('graphic.js'))
+  .replace('/*analytics*/', () => readFileSync(new URL('../analytics/client.js', import.meta.url), 'utf8'))
   .replace('/*app*/', () => read('app.js'))
   .replace('SOUND_DATA', () => readFileSync(source('audio.mp3')).toString('base64'))
 

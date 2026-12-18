@@ -155,4 +155,5 @@ document.addEventListener('visibilitychange',()=>{
  else{if(freeze)base+=clockNow()-freeze;freeze=0;if(ctx)ctx.resume().catch(()=>{});last=-1}
 });
 window.addEventListener('resize',resize);resize();
+recordCardMetric('murr_view');
 function tick(){draw(clockNow());requestAnimationFrame(tick)}requestAnimationFrame(tick)

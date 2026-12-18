@@ -23,6 +23,7 @@ const js = [
   `const media = ${JSON.stringify([audio('score.mp3'), audio('fx.mp3')])};`,
   "const baked='';",
   `const HOST = ${JSON.stringify(site)};`,
+  readFileSync(new URL('../analytics/client.js', import.meta.url), 'utf8'),
   read('play.js'),
 ].join('\n')
 new Script(js, { filename: 'index.html' })
