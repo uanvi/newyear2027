@@ -522,7 +522,7 @@ function recordCardMetric(metric) {
       !location.pathname.startsWith('/newyear2027/')) return;
 
   const send = () => {
-    fetch('https://newyear2027-stats.anvi-devmail.workers.dev/event/' + metric, {
+    fetch('https://newyear2027-stats.pages.dev/event/' + metric, {
       method: 'POST',
       keepalive: true,
       credentials: 'omit',
