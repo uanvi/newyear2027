@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 • Pick a New Year’s card</title>
+<meta name="theme-color" content="#ffeacc">
+<meta name="description" content="Tap a paw, hop into a photo booth or give a goat a running start. Three interactive New Year’s cards for 2027.">
+<meta property="og:title" content="Happy New Year! • 2027">
+<meta property="og:description" content="Three little New Year’s adventures with a cat and two goats.">
+<meta property="og:url" content="https://uanvi.github.io/newyear2027/en/">
+<meta property="og:image" content="https://uanvi.github.io/newyear2027/en/sama/media/Cover.jpg">
+<meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#ffeacc;color:#1d1918;font:16px system-ui,sans-serif;min-height:100vh;min-height:100svh;display:grid;place-items:center}
+main{width:min(1080px,94vw);padding:5vh 0 7vh}
+header{text-align:center}
+svg{width:clamp(174px,21vw,249px);transform:rotate(-3deg);fill:currentColor}
+h1{font-size:clamp(22px,3.1vw,32px);margin:16px 0 clamp(26px,5vh,55px);letter-spacing:-.045em}
+nav{display:flex;gap:3.2%;justify-content:center;padding:0 1.6%}
+a{flex:1;min-width:0;background:#fff8e9;padding:12px 12px 20px;color:inherit;text-decoration:none;box-shadow:2px 6px 12px #552e131c,0 1px 2px #552e1319;transition:transform .18s ease}
+a:first-child{transform:rotate(-2.4deg)}
+a:last-child{transform:rotate(2.4deg)}
+a:focus-visible{outline:4px solid #ca2717;outline-offset:4px}
+img{display:block;width:100%;aspect-ratio:.75;object-fit:cover;object-position:50% 2%}
+a:nth-child(2) img{object-position:50% 65%}
+a:last-child img{object-position:50% 5%}
+span{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:clamp(17px,2.1vw,25px);font-weight:800;letter-spacing:-.045em;padding:14px 5px 0}
+span::after{content:'→';font-size:1.3em;color:#da3019}
+@media(max-width:730px){
+ main{width:min(92vw,460px);padding:32px 0}
+ nav{flex-direction:column;gap:15px}
+ a{display:flex;align-items:center;gap:4%;padding:8px 12px 8px 8px}
+ a:first-child{transform:rotate(-1deg)}a:last-child{transform:rotate(1deg)}
+ img{width:29%}
+ span{font-size:clamp(17px,5.2vw,23px);padding:0;flex:1}
+ h1{margin:12px 0 24px}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){nav a:hover{transform:rotate(0) translateY(-7px)}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg viewBox="-125 -20 1110 384" role="img" aria-label="2027">
+<defs>
+<path id="two" d="M1 104Q-2 -3 104 0Q205 0 202 91C201 159 134 197 99 255L199 253L199 330L1 330L3 266C33 207 118 138 118 91Q118 66 101 66Q82 66 82 105V120L1 119Z"/>
+<path id="star" d="M-4 -30H4V-9L23 -22L28 -15L11 -2L30 6L26 14L6 7L4 30H-4L-5 9L-22 25L-28 17L-10 1L-30 -5L-27 -14L-5 -7Z"/>
+</defs>
+<use href="#two"/><use href="#two" x="440"/>
+<path transform="translate(218)" fill-rule="evenodd" d="M106 0Q209 -3 207 109L205 228Q206 333 100 332Q-2 330 0 222L2 102Q2 0 106 0ZM105 65Q87 64 86 91L84 235Q83 266 102 266Q120 267 120 238L122 91Q122 64 105 65Z"/>
+<g fill="#e9361b">
+<path transform="translate(660) rotate(4 100 175)" d="M0 0L208 1L207 67Q132 194 119 330L23 330Q32 211 115 76L2 77Z"/>
+<use href="#star" transform="translate(-81 106) rotate(-12) scale(1.35)"/>
+<use href="#star" transform="translate(898 214) rotate(22) scale(1.35)"/>
+</g>
+</svg>
+<h1>Pick a New Year’s card</h1>
+</header>
+<nav aria-label="Interactive cards">
+<a href="./murr/"><img src="./murr/media/Cover.jpg" alt="A black cat reaching for the six"><span>Happy Mew Year!</span></a>
+<a href="./me/"><img src="./me/media/Cover.jpg" alt="Two goats in a photo booth"><span>Say Cheese!</span></a>
+<a href="./sama/"><img src="./sama/media/Cover.jpg" alt="The goat takes over from the cat"><span>I’ve Got This!</span></a>
+</nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,126 @@
+# Shared
+Звук|Sound
+Вимкнути звук|Mute
+Увімкнути звук|Unmute
+Закрити|Close
+З Новим роком!|Happy New Year!
+З Новим 2027 роком!|Happy New Year 2027!
+Ще раз|Replay
+Торкнись лапки|Tap the paw
+
+# Cat
+Муркотливого року! • 2.0|Happy Mew Year! • 2027
+Муркотливого року!|Happy Mew Year!
+Муркотливого 2027 року!|Happy Mew Year!
+Торкнись лапки й подивись, що задумав кіт.|Tap the paw to see what the cat is up to.
+Новорічна листівка зі звуком.|An animated New Year’s card with sound.
+Чорний кіт заніс лапку над червоною шісткою|A black cat with one paw poised over a red six
+Новорічна листівка|New Year’s card
+Торкнись лапки, щоб запустити листівку|Tap the paw to start
+Кіт ось-ось зіштовхне шістку з числа 2026.|The cat is about to knock the six off the end of 2026.
+Підписати листівку|Personalize your card
+Дії з листівкою|Card controls
+Своя листівка|Personalize
+Кому|To
+Олено|Alex
+Підпис|Sign off
+З любов’ю, Андрій|Love, Sam
+Переглянути привітання|Preview card
+Зберегти листівку HTML|Save as HTML
+Скопіювати посилання|Copy link
+Посилання на листівку|Link to your card
+HTML можна надіслати як файл і відкрити в браузері без інтернету. Персональним посиланням можна поділитися в месенджері. Ім’я та підпис є частиною адреси.|Send the HTML file to share your card offline, or share the link in a message. The link includes the name and your sign-off.
+Для анімації потрібен JavaScript.|Turn on JavaScript to play the animation.
+Посилання скопійовано.|Link copied.
+Скопіюйте виділену адресу.|Copy the highlighted link.
+Файл готовий. Відкрийте його у браузері.|Your card is ready. Open it in a browser.
+Кіт зіштовхує шістку з полиці.|The cat knocks the six off the shelf.
+Може, хоча б цей рік залишимо?|Can we keep this year, please?
+Може, хоча б цей рік|Can we keep this year,
+залишимо?|please?
+Кіт перевертається на спину.|The cat rolls over for a belly rub.
+Погладити кота|Pet the cat
+Погладь мене|Pet me
+Я нічого не чіпав.|I didn’t touch a thing.
+Тільки не чіпай…|Don’t touch it…
+Ну хоча б пальчиком…|Just a little tap…
+або зсунь шістку|or slide the six
+ДЗЕНЬ!|Crash!
+Усе зайве я вже скинув.|Out with the old…
+М…|P…
+Мур…|Purr…
+Муррр…|Purrr…
+Мурррр!|Purrrr!
+Апчхи!|Achoo!
+Мрр?|Mrrp?
+Цап!|Gotcha!
+
+# Photo booth
+Фото на пам’ять • З першого «МЕ»|Say Cheese! • New Year’s Photo Booth
+Новорічна фотобудка для двох. Дочекайтеся спалаху, заберіть знімок і спробуйте ще раз.|A New Year’s photo booth for two. Wait for the flash, save your photo and try another pose.
+Фото на пам’ять. Новорічна фотобудка|Say Cheese! New Year’s photo booth
+Фото на пам’ять|Say cheese!
+Дві кози в новорічних светрах позують у фотобудці|Two goats in festive sweaters pose in a photo booth
+Відкрити галерею|Open gallery
+Керування|Controls
+Імена|Names
+Зробити фото|Take a photo
+Галерея|Gallery
+Зберегти|Save
+Підпис до фото|Photo caption
+Хто в кадрі?|Who’s in the photo?
+Перше ім’я|First name
+Друге ім’я|Second name
+Іра|Sam
+Оля|Alex
+Підписати фото|Add names
+Без підпису|No names
+Ваші знімки|Your photos
+Натисніть на червону кнопку, щоб зробити перший знімок.|Tap the red button to take your first photo.
+Зберегти знімок|Save photo
+Ваш святковий знімок|Your New Year’s photo
+Завантажити PNG|Download PNG
+Поділитися фото|Share photo
+Три, два, один…|Three, two, one…
+Ще кадр|One more
+Кадр|Photo
+Спробуйте зберегти ще раз.|Try saving the photo again.
+Скористайтеся кнопкою «Завантажити PNG».|Tap “Download PNG” to save your photo.
+МЕ?|Maa?
+Нехай у 2027-му поруч будуть ті, хто розуміє тебе з першого «МЕ».|May you spend 2027 with people who get you from the first “Maa!”
+join(' та ')|join(' & ')
+Нехай у 2027-му поруч будуть ті,|May you spend 2027 with people
+хто розуміє тебе|who get you from the
+з першого «МЕ»|first “Maa!”
+Зробимо фото?|One for the album?
+Увага, знімаю!|Look this way!
+Друкую…|Printing…
+Дивимось сюди!|Look this way!
+Знято!|Got it!
+
+# Cat and goat
+Я сама!|I’ve got this!
+Кіт уже пробував. Тепер черга Кози. Торкнись лапки!|The cat had a go. Now it’s the goat’s turn. Tap the paw!
+Коза в червоному шарфі зупиняє чорного кота біля цифр 2026|A goat in a red scarf stops a black cat from swatting the six in 2026
+Торкнись лапки або натисни пробіл, щоб почати|Tap the paw or press Space to start
+Кіт не може зрушити шістку. Коза розганяється і буцає її.|The cat can’t get rid of the six. The goat takes a running start and headbutts it.
+Тільки не знову…|Not again…
+Буць!|Boop!
+БАААЦ!|KABOOM!
+БААЦ!|BAM!
+Ме!|Maa!
+Нехай вистачить сміливості|Here’s to the courage to make
+змінити все, що давно пора.|that long-overdue change.
+Кіт замахнувся на шістку. Зараз вийде Коза.|The cat takes a swipe at the six. Here comes the goat.
+Тримай для розгону. А тепер відпусти.|Hold to build up speed, then let go.
+Притримай Козу й відпусти або зачекай п’ять секунд.|Hold the goat and let go, or wait five seconds.
+Притримай Козу або натисни й утримуй пробіл. Без дотику Коза рушить сама за п’ять секунд.|Press and hold the goat or the space bar. The goat will start on her own in five seconds.
+Торкнись кота або Кози.|Tap the cat or the goat.
+Легенько…|Gently…
+Легенько!|Gently!
+Сильніше!|Harder!
+Щосили!|Full speed!
+Притримай Козу|Hold the goat
+А тепер відпусти|Now let go!
+Довше тримаєш — сильніше буцне|Hold longer for a bigger bump
+Старт за|Starts in
