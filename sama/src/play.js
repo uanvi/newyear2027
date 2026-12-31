@@ -29,9 +29,12 @@ function clip(index,offset,duration,delay=0,volume=1,rate=1){
 }
 function syncAudio(){
  stopSounds()
- if(!buffers[0]||stage!=='playing'||held!==null&&time>=7.88)return
+ if(!buffers[0]||stage!=='playing')return
  let offset=time+1.8
- if(level===0&&offset<11.66){
+ if(time<waitAt){
+  // End the intro at the ready pose. The charge and countdown use their own clock.
+  clip(0,offset,waitAt-time)
+ }else if(level===0&&offset<11.66){
   clip(0,offset,10.34-offset)
   clip(1,max(0,offset-10.34),11.66-max(offset,10.34),max(0,10.34-offset))
   clip(0,11.66,6.94,11.66-offset)
@@ -41,7 +44,9 @@ function syncAudio(){
  }
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
-let stage='idle',time=-1.8,clock=0,held=null,pressAt=0,charge=0,level=1,paused=false
+const waitAt=6.7,autoDelay=5,fullCharge=1.65,runAt=7.99
+let stage='idle',time=-1.8,clock=0,held=null,pressAt=0,charge=0,level=1
+let remaining=autoDelay,queued=false,automatic=false
 let last=performance.now(),lastPaint=-Infinity,pat=null,focus=null,dirty=true
 function size(){
  let w=min(1240,Math.round(cv.clientWidth*min(3,window.devicePixelRatio||1)))
@@ -51,7 +56,7 @@ function size(){
 window.addEventListener('resize',size);size()
 function announce(s){statusLine.textContent=s;cv.setAttribute('aria-label',s)}
 function begin(){
- audioInit();stage='playing';level=1;charge=0;time=-1.8;held=null;paused=false
+ audioInit();stage='playing';level=1;charge=0;time=-1.8;held=null;queued=automatic=false;remaining=autoDelay
  pat=focus=null;again.hidden=true;last=performance.now()
  announce('Кіт замахнувся на шістку. Зараз вийде Коза.')
  syncAudio()
@@ -75,16 +80,40 @@ function down(id,x,y){
   if(pat.side===1)clip(0,14.68,.87);else clip(0,16.28,1.28)
   return
  }
- if(time>=5.4&&time<8&&held===null){
-  held=id;level=0;charge=0;pressAt=clock;audioInit()
-  if(time>7.88){time=7.88;paused=true;stopSounds()}
+ if(held!==null||queued)return
+ if(stage==='ready'||stage==='playing'&&time>=5.33&&time<runAt){
+  if(automatic){stopSounds();automatic=false;stage='ready';time=waitAt}
+  held=id;level=0;charge=0;pressAt=performance.now();audioInit()
+  announce('Тримай для розгону. А тепер відпусти.')
  }
 }
+function updateCharge(now){
+ charge=clamp((now-pressAt)/(fullCharge*1000))
+ const next=min(2,Math.floor(charge*3))
+ if(next>level){
+  level=next
+  clip(0,5.35,.21,0,.88,1+.1*level)
+  if(!reduced)navigator.vibrate?.(16)
+ }
+}
+function launch(auto){
+ automatic=auto;queued=false;stage='playing'
+ if(auto){charge=.56;level=1}
+ time=auto?7.35:runAt
+ last=performance.now()
+ announce(['Легенько!','Сильніше!','Щосили!'][level])
+ syncAudio()
+}
 function release(id){
- if(held!==id||id===null)return
- held=null
- // Resume at the last stride if the viewer kept holding.
- if(paused)time=7.88;paused=false;syncAudio()
+ if(id===null||held!==id)return
+ updateCharge(performance.now());held=null
+ if(stage==='ready')launch(false)
+ else queued=true
+}
+function cancel(id){
+ if(id===null||held!==id)return
+ held=null;charge=0;level=1;remaining=autoDelay
+ announce('Притримай Козу й відпусти або зачекай п’ять секунд.')
 }
 cv.oncontextmenu=e=>e.preventDefault()
 cv.onpointerdown=e=>{
@@ -98,33 +127,40 @@ cv.onpointermove=e=>{
  focus={x:cos(a),y:sin(a)};dirty=true
 }
 cv.onpointerleave=()=>{focus=null;dirty=true}
-cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=e=>release(e.pointerId)
-cv.onkeydown=e=>{
+cv.onpointerup=e=>release(e.pointerId)
+cv.onpointercancel=cv.onlostpointercapture=e=>cancel(e.pointerId)
+document.addEventListener('keydown',e=>{
+ if(e.target!==document.body&&e.target!==cv)return
  if(!['Space','Enter'].includes(e.code))return
  e.preventDefault();if(!e.repeat)down('key',e.code==='Space'?742:248,664)
-}
-cv.onkeyup=e=>{if(['Space','Enter'].includes(e.code))release('key')}
-cv.onblur=()=>release('key')
+})
+document.addEventListener('keyup',e=>{if(['Space','Enter'].includes(e.code))release('key')})
+window.addEventListener('blur',()=>cancel(held))
+cv.onblur=()=>cancel('key')
 cv.onclick=e=>{if(e.detail===0&&stage==='idle')begin()}
 document.addEventListener('visibilitychange',()=>{
  last=performance.now()
- if(document.hidden){release(held);stopSounds()}
+ if(document.hidden){cancel(held);stopSounds()}
  else if(stage==='playing'){ac?.resume().catch(()=>{});syncAudio()}
 })
 function tick(now){
  requestAnimationFrame(tick)
  if(document.hidden)return
  let delta=max(0,(now-last)/1000);last=now;clock+=delta
- if(stage==='playing'){
+ if(held!==null)updateCharge(now)
+ if(stage==='ready'){
+  if(held===null){
+   remaining=max(0,remaining-delta)
+   if(remaining===0)launch(true)
+  }
+ }else if(stage==='playing'){
   let previous=time
-  if(!paused)time+=delta
-  if(previous<5.88&&time>=5.88)announce('Можна затиснути Козу або пробіл для розгону й відпустити для удару.')
-  if(held!==null){
-   charge=clamp((clock-pressAt)/1.47)
-   let next=min(2,Math.floor(charge*3))
-   if(level!==next){level=next;clip(0,5.35,.21,0,.88,1+.1*level)}
-   if(time>=7.88&&!paused){paused=true;time=7.88;stopSounds()}
-   if(charge>=1)release(held)
+  time+=delta
+  if(previous<5.88&&time>=5.88&&held===null&&!queued)
+   announce('Притримай Козу або натисни й утримуй пробіл. Без дотику Коза рушить сама за п’ять секунд.')
+  if(previous<waitAt&&time>=waitAt){
+   time=waitAt;stage='ready';remaining=autoDelay
+   if(queued)launch(false)
   }
   if(!reduced&&previous<8.55&&time>=8.55)navigator.vibrate?.([14,39,65][level])
   if(!reduced&&previous<11.31&&time>=11.31)navigator.vibrate?.(18)
@@ -134,8 +170,9 @@ function tick(now){
   }
  }else if(stage==='end')time+=delta
  let age=pat?clock-pat.at:99
- if(!dirty&&stage!=='playing'&&age>1.5&&now-lastPaint<(reduced?1000:40))return
+ if(!dirty&&stage!=='playing'&&stage!=='ready'&&age>1.5&&now-lastPaint<(reduced?1000:40))return
  dirty=false;lastPaint=now
- draw(time,clock,{level,charge,holding:held!==null,focus,age,...pat,reduced})
+ draw(time,clock,{level,charge,holding:held!==null,queued,automatic,
+  remaining,autoDelay,focus,age,...pat,reduced})
 }
 requestAnimationFrame(tick)
