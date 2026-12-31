@@ -19,9 +19,17 @@ export default {
       'Access-Control-Allow-Origin': allowedOrigin,
       'Cache-Control': 'no-store',
     };
-    await env.STATS.prepare('UPDATE totals SET total = total + 1 WHERE metric = ?')
-      .bind(metric)
-      .run();
+    // Trust only the country on Cloudflare's incoming request.
+    const code = request.cf?.country;
+    const country = typeof code === 'string' && /^[A-Z]{2}$/.test(code) ? code : 'XX';
+    await env.STATS.batch([
+      env.STATS.prepare('UPDATE totals SET total = total + 1 WHERE metric = ?')
+        .bind(metric),
+      env.STATS.prepare(`
+        INSERT INTO country_totals (metric, country, total) VALUES (?, ?, 1)
+        ON CONFLICT (metric, country) DO UPDATE SET total = total + 1
+      `).bind(metric, country),
+    ]);
     return new Response(null, { status: 204, headers });
   },
 };
