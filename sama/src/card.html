@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Я сама! • З Новим 2027 роком!</title>
+<meta name="theme-color" content="#ffeacc">
+<meta name="description" content="Кіт уже пробував. Тепер черга Кози. Торкнись лапки!">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://uanvi.github.io/newyear2027/sama/">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1920">
+<meta property="og:image:alt" content="Коза в червоному шарфі зупиняє чорного кота біля цифр 2026">
+<meta property="og:title" content="Я сама! • З Новим 2027 роком!">
+<meta property="og:description" content="Кіт уже пробував. Тепер черга Кози. Торкнись лапки!">
+<meta property="og:image" content="https://uanvi.github.io/newyear2027/sama/media/Cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M5 5L30 23H70L95 5V55Q95 95 50 95T5 55' fill='%231d1918'/%3E%3Ccircle cx='30' cy='52' r='14' fill='%23ffeacc'/%3E%3Ccircle cx='70' cy='52' r='14' fill='%23ffeacc'/%3E%3Cpath d='M40 69H60L50 81Z' fill='%23e9361b'/%3E%3C/svg%3E">
+<style>
+:root{color:#1d1918;background:#ffeacc;font:700 18px system-ui,sans-serif}
+body{margin:0;height:100vh;height:100dvh;display:grid;place-items:center;overflow:hidden;overscroll-behavior:none}
+main{position:relative;width:min(100vw,56.243vh);width:min(100vw,56.243dvh);aspect-ratio:1000/1778;container-type:inline-size;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
+canvas:focus-visible,button:focus-visible{outline:3px dashed #e9361b;outline-offset:-4px}
+button{position:absolute;cursor:pointer;border:0;font:inherit;color:inherit;display:flex;align-items:center;justify-content:center;touch-action:manipulation;background:transparent}
+button[hidden]{display:none}
+#sound{right:2%;top:max(env(safe-area-inset-top),1.1%);height:max(44px,11cqw);width:max(44px,11cqw);border-radius:50%;background:#ffeaccd9}
+svg{width:6.7cqw;height:6.7cqw;min-width:21px;min-height:21px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#sound[aria-pressed=true] .muted,#sound[aria-pressed=false] .audible{display:none}
+#again{left:50%;bottom:2.2%;transform:translateX(-50%) rotate(-2deg);background:#1d1918;color:#fff6d9;gap:2.4cqw;border-radius:99px;font-size:4.6cqw;font-weight:750;white-space:nowrap;padding:2.2cqw 6.3cqw;box-shadow:0 1cqw 0 #e9361b}
+#again:active{transform:translate(-50%,.8cqw);box-shadow:none}
+#again svg{width:5.4cqw;height:5.4cqw}
+#status{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+</style>
+</head>
+<body>
+<main>
+<canvas width="1000" height="1778" tabindex="0" role="button" aria-label="Торкнись лапки або натисни пробіл, щоб почати">Кіт не може зрушити шістку. Коза розганяється і буцає її. З Новим 2027 роком! Нехай вистачить сміливості змінити все, що давно пора.</canvas>
+<button id="sound" type="button" aria-label="Звук" aria-pressed="true">
+<svg viewBox="0 0 26 26" aria-hidden="true"><path fill="currentColor" d="M3 10H7L13 5V21L7 16H3Z"/><path class="audible" d="M17 9Q21 13 17 17M20 5Q28 13 20 21"/><path class="muted" d="M17 10L23 16M17 16L23 10"/></svg>
+</button>
+<button type="button" id="again" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.5 7M4 4v6h6"/></svg>Ще раз</button>
+<div id="status" role="status"></div>
+</main>
+<script>
+/*BUNDLE*/
+</script>
+</body>
+</html>
